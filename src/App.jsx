@@ -3,9 +3,9 @@ import './App.css'
 import "bootstrap/dist/css/bootstrap.min.css";
 
 function App() {
-  const [hour,setHour]=useState(0);
-  const [hourlyrate,setHourlyrate]=useState(0);
-  let [wage,setWage]=useState(0);
+  const [workHour,setWorkHour]=useState();
+  const [hourlyRate,setHourlyRate]=useState();
+  let [wage,setWage]=useState();
   return (
    <div>
     <nav className="navbar bg-body-tertiary">
@@ -15,25 +15,42 @@ function App() {
     </a>
   </div>
 </nav>
-    <h4>일한 시간을 입력해주세요</h4>
+    <div>
+      <form>
+  <div className="mb-3">
+    <label for="InputWokrHour" className="form-label">근로시간</label>
     <input type="number"
-     placeholder='한달 동안 일한 시간을 입력해주세요'
-     value={hour} //일한 시간
-     onChange={(e)=>{
-      (setHour(e.target.value)) //입력한 값을 저장  
-     }}></input>
-    <h4>시급을 입력해주세요</h4>
+    placeholder='근로 시간을 입력해주세요'
+     className="form-control"
+      id="InputWorkHour"
+      value={workHour}
+      onChange={(e)=>{
+        (setWorkHour(e.target.value))
+      }}/>
+    <div className="form-text">소득세인 3.3%를 제외한 값으로 계산됩니다.</div>
+  </div>
+  <div className="mb-3">
+    <label for="HourlyRate"
+     className="form-label">시급</label>
     <input type="number"
-     placeholder="시급을 입력해주세요"
-     onChange={(e)=>(
-      setHourlyrate(e.target.value)
-     )}></input>
-    <button onClick={
-      ()=>{
-        setWage(hourlyrate*hour*96.7/100)
-      }
-      }>계산 시작</button>
-    <h4>이번 달 월급 {wage}원</h4>
+     className="form-control"
+     placeholder='시급을 입력해주세요'
+      id="HourlyRate"
+      value={hourlyRate}
+      onChange={(e)=>{
+        setHourlyRate(e.target.value)
+      }}/>
+  </div>
+  
+  <button
+   className="btn btn-primary"
+   onClick={(e)=>{
+      setWage(hourlyRate*workHour*96.7/100)
+   }}>월급계산</button>
+</form>
+    <br></br>
+    <h4>이번 달 월급 {wage}원입니다.</h4>
+    </div>
    </div> 
   )
 }
