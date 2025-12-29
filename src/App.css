@@ -1,5 +1,75 @@
-form{
- 
-  margin-left:20px;
-  margin-right:20px;
+/* 전체 배경 */
+body {
+  background-color: #eaf7e6; /* 연두빛 배경 */
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+}
+
+/* 앱 전체 여백 */
+div {
+  box-sizing: border-box;
+}
+
+/* 네비게이션 바 */
+.navbar {
+  background-color: #8fd19e !important; /* 연두색 */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand h3 {
+  color: black;
+  font-weight: bold;
+}
+
+/* 폼을 카드처럼 */
+form {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* 라벨 */
+.form-label {
+  font-weight: 600;
+  color: #2f6f4e;
+}
+
+/* 인풋 */
+.form-control {
+  border-radius: 10px;
+  border: 1px solid #b7e4c7;
+}
+
+.form-control:focus {
+  border-color: #52b788;
+  box-shadow: 0 0 0 0.2rem rgba(82, 183, 136, 0.25);
+}
+
+/* 안내 텍스트 */
+.form-text {
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+
+/* 버튼 */
+.btn-primary {
+  width: 100%;
+  margin-top: 10px;
+  background-color: #52b788;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.btn-primary:hover {
+  background-color: #40916c;
+}
+
+/* 결과 텍스트 */
+h4 {
+  text-align: center;
+  font-weight: bold;
+  color: #2d6a4f;
 }
